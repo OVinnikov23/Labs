@@ -1,0 +1,37 @@
+<h2>Динамічна таблиця товарів</h2>
+
+<table class="product-table">
+  <thead>
+    <tr>
+      <th>Назва</th>
+      <th>Категорія</th>
+      <th>Ціна</th>
+      <th>Залишок</th>
+      <th>Статус залишку (*ngIf)</th>
+      <th>Статус ціни (ngSwitch)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr 
+      *ngFor="let product of products"
+      [ngStyle]="{'background-color': product.stockCount === 0 ? '#ffcccc' : 'transparent'}"
+    >
+      <td>{{ product.name }}</td>
+      <td>{{ product.category }}</td>
+      <td>{{ product.price }} $</td>
+      <td>{{ product.stockCount }}</td>
+      
+      <td class="text-center">
+        <span *ngIf="product.stockCount > 0; else outOfStock">✅</span>
+        <ng-template #outOfStock>❌</ng-template>
+      </td>
+
+      <td [ngSwitch]="getPriceStatus(product.price)">
+        <span *ngSwitchCase="'Low'" class="badge low">Низька</span>
+        <span *ngSwitchCase="'Medium'" class="badge medium">Середня</span>
+        <span *ngSwitchCase="'High'" class="badge high">Висока</span>
+        <span *ngSwitchDefault>Невідомо</span>
+      </td>
+    </tr>
+  </tbody>
+</table>

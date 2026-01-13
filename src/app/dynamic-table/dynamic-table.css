@@ -1,0 +1,33 @@
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.product-table th, .product-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.product-table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Стилі для бейджів статусу ціни */
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: white;
+  font-size: 0.9em;
+}
+
+.low { background-color: #28a745; }   /* Зелений */
+.medium { background-color: #ffc107; color: black; } /* Жовтий */
+.high { background-color: #dc3545; }  /* Червоний */

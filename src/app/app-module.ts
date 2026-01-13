@@ -1,20 +1,31 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
+import { AppRoutingModule } from './app-routing-module'; // Якщо він є
 
-import { AppRoutingModule } from './app-routing-module';
-import { App } from './app';
+// УВАГА: Тут шляхи до твоїх коротких файлів
+import { App } from './app'; 
+import { Header } from './header/header';
+import { Footer } from './footer/footer';
+import { Sidebar } from './sidebar/sidebar';
+import { MainContent } from './main-content/main-content';
+import { DynamicTableComponent } from './dynamic-table/dynamic-table';
 
 @NgModule({
   declarations: [
-    App
+    App,
+    Header,
+    Footer,
+    Sidebar,
+    MainContent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    CommonModule,
+    AppRoutingModule,
+    DynamicTableComponent
   ],
-  providers: [
-    provideBrowserGlobalErrorListeners()
-  ],
+  providers: [],
   bootstrap: [App]
 })
 export class AppModule { }

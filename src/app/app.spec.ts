@@ -1,6 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
 import { App } from './app';
+import { Header } from './header/header';
+import { Footer } from './footer/footer';
+import { Sidebar } from './sidebar/sidebar';
+import { MainContent } from './main-content/main-content';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -9,7 +13,11 @@ describe('App', () => {
         RouterModule.forRoot([])
       ],
       declarations: [
-        App
+        App,
+        Header,
+        Footer,
+        Sidebar,
+        MainContent
       ],
     }).compileComponents();
   });
